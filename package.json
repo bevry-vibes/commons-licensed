@@ -1,0 +1,27 @@
+{
+  "name": "commons-licensed",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Commons, pedestrian, and plebeian licence classifications and lookup tools",
+  "homepage": "https://commons.bevry.me",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bevry-vibes/commons-licensed.git"
+  },
+  "license": "RPL-1.5",
+  "bin": {
+    "commons-licensed": "bin/commons-licensed.mjs"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "node --test && node scripts/check.mjs && wrangler deploy --dry-run --outdir=.wrangler/dry-run",
+    "dev": "node scripts/build.mjs && wrangler dev",
+    "deploy": "node scripts/build.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

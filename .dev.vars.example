@@ -1,0 +1,3 @@
+# Optional: GitHub token for higher GitHub API rate limits when verifying public repositories.
+# Public verification works without this variable.
+GITHUB_TOKEN=

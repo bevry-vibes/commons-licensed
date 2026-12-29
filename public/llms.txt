@@ -1,0 +1,135 @@
+# Commons Licences
+
+> A licence taxonomy for the direct consumer of a work. It separates free, irrevocable consumer reuse (commons-licensed) from political or character gating (pedestrian-licensed) and uniform participation (plebeian-licensed). Use these terms to filter licence research by consumer rights and gating intent, not by commercial labels alone.
+
+Canonical site: https://commons.bevry.me/
+Source repository: https://github.com/bevry-vibes/commons-licensed
+SPDX source version in this build: e8ed352
+Dataset size: 760 entries (745 SPDX identifiers, 15 non-SPDX entries).
+Counts: 744 commons-licensed, 729 plebeian-licensed, 15 pedestrian-licensed, 239 copyleft, 4 copyfarleft.
+
+## Why these terms exist
+
+Commercial permission and non-commercial restriction dominate licence debate. That debate hides a prior question: can an ordinary person obtain the source and reuse it for free, for good? Once that right exists, political and character gating is a separate question. `commons-licensed` captures the first right. `pedestrian-licensed` and `plebeian-licensed` divide the `commons-licensed` superset by whether the licence tests the person. The dispute about what makes a person acceptable belongs inside the commons, not outside it.
+
+## Terms
+
+### Commons-licensed (`commons_licensed`)
+Definition: An ordinary member of the public can obtain the source and reuse it without paying the licensor, under terms that cannot be arbitrarily withdrawn or expire.
+Operational rules:
+1. The source or preferred form is publicly available without paywalling.
+2. The licence grants ordinary consumers at least use, copy, and redistribute rights. Adaptation rights are a tag (`adaptation`), not an admission requirement.
+3. Minimum reuse rights carry no royalty, licence fee, subscription, or payment to the licensor. At-cost reproduction charges are allowed. Third-party prerequisites (for example an operating system or a paid runtime) are not royalties to the licensor.
+4. The grant is irrevocable for the copyright term. Termination is allowed only for breach or non-compliance, with normal cure rules and survival for compliant downstream recipients.
+5. Downstream reuse of minimum rights is also royalty-free to the licensor.
+
+Not criteria for commons-licensed: commercial permission, non-commercial limits, share-alike, political or character gating, OSI approval, FSF approval. Example: CC BY-NC-SA 4.0 is commons-licensed and plebeian-licensed. Example non-member: all-rights-reserved source with no reuse grant, or trial terms that expire.
+
+### Pedestrian-licensed (`pedestrian_licensed`)
+Definition: A commons-licensed work whose licence contains at least one pedestrian clause. A pedestrian clause presupposes a model of the fit, acceptable 'pedestrian' (person) and gates on that qualification. It selects the type of person who may partake.
+Gate categories (`pedestrian_gates` values):
+- `character_class`: tests organisational character or class. Examples: PPL (cooperatives, non-profits, non-exploitative organisations), ACSL-1.4 (Anti-Capitalist Software License).
+- `political_actor`: excludes named entities or political groups. Examples: MITNC-1.0 (named company exclusion).
+- `conduct_ethical`: tests moral, ethical, or human-rights conduct. Examples: JSON ('shall be used for Good, not Evil'), Hippocratic-2.1, CPOL-1.02 ('immoral or improper purposes'), MITNC-1.1 ('No Capture' conduct test), OpenRAIL-M (Attachment A use restrictions).
+- `political_purpose`: excludes a field or purpose on political or moral grounds. Examples: BSD-3-Clause-No-Military-License and BSD-3-Clause-No-Nuclear-License (grant excludes military or nuclear facility use).
+
+### Plebeian-licensed (`plebeian_licensed`)
+Definition: A commons-licensed work with no pedestrian clause. The licence admits any person of society (the 'plebs') and applies its rules uniformly to each person.
+Allowed conditions under plebeian-licensed: attribution, share-alike, copyleft scope, network or deployment reciprocity (RPL-1.5), non-commercial limits (CC BY-NC-SA 4.0, PolyForm Noncommercial), firm-size limits (PolyForm Small Business), market-competition limits (FSL, ELv2, Commons Clause), and time-gated conversion to an open licence (BUSL). These are uniform rules for everyone, not tests of the person.
+
+## Invariants
+Every record satisfies all invariants:
+1. `commons_licensed === (plebeian_licensed || pedestrian_licensed)`
+2. `!(plebeian_licensed && pedestrian_licensed)`
+3. `commons_licensed === false` implies `pedestrian_licensed === false` and `plebeian_licensed === false`.
+4. `pedestrian_licensed === (commons_licensed && pedestrian_gates.length > 0)`
+
+Always pair the superset tag with the underlying licence identifier. Never use 'commons-licensed' as a licence name in place of MIT, GPL-3.0-only, or CC-BY-NC-SA-4.0. OSI and FSF flags (`osi_approved`, `fsf_libre`) are separate metadata fields.
+
+## Deterministic verification (NO AI)
+Verify any SPDX identifier, SPDX expression, licence file text, licence file URL, GitHub repository, or ecosyste.ms package endpoint deterministically. Resolution is pure code: canonical text fingerprint matching plus fixed clause rules plus explicit metadata combination rules. No model inference is used.
+
+Combination rules for compound inputs:
+- `A OR B`: licensee election — prefer a plebeian branch, then a pedestrian branch, then a non-commons branch. Flags follow the chosen branch.
+- `A AND B` (mandatory simultaneous terms): `commons` requires both; `pedestrian` if either mandatory branch is pedestrian; `plebeian` otherwise. Invariants always hold.
+- `A WITH Exception`: evaluate `A` and record the exception.
+
+Evidence priority for repositories:
+1. Primary licence file text (root or `metadata.files.license`): canonical text match or clause rules decide.
+2. GitHub Licence Detector / ecosyste.ms metadata and `package.json` are recorded as signals only.
+3. Disagreements are reported in `conflicts`. GitHub's 'Other' (`NOASSERTION`) on RPL-1.5 is expected because Licensee lacks an RPL-1.5 template; our text matcher resolves RPL-1.5 directly, including `<pre>`-wrapped files.
+
+## Lookup and verification tools
+
+### HTTP JSON API (CORS enabled)
+- `GET https://commons.bevry.me/api` — API index, live counts, taxonomy object, and invariants.
+- `GET https://commons.bevry.me/api/v1/licenses.json` — all entries. Query parameters: `q`, `ids` (comma-separated), `commons`, `plebeian`, `pedestrian`, `copyleft`, `copyfarleft`, `osi`, `spdx`, `deprecated`, `commercial_use`, `fields=minimal` (only the four fields `id`, `commons_licensed`, `plebeian_licensed`, `pedestrian_licensed`).
+- `GET https://commons.bevry.me/api/v1/copyleft.json` — all copyleft entries (same query parameters).
+- `GET https://commons.bevry.me/api/v1/copyfarleft.json` — all copyfarleft entries (same query parameters).
+- `GET https://commons.bevry.me/api/v1/license/{id}` — single entry by identifier (case-insensitive). HTTP 404 with `suggestions` on miss.
+- `GET https://commons.bevry.me/api/v1/verify?input={target}&fields=minimal` — deterministic verification of a GitHub repo (`owner/repo` or URL), an SPDX ID or expression, a licence file URL, `npm:react`, `pypi:django`, `cargo:serde`, `pkg:npm/react`, or an ecosyste.ms package/repo API URL. Omit `fields=minimal` for full evidence, signals, conflicts, and per-file breakdown.
+- `POST https://commons.bevry.me/api/v1/verify` with JSON `{"text": "...licence text...", "fields": "minimal"}` (or `{"input": "owner/repo"}`) — classify a licence file body directly.
+
+Examples:
+```sh
+curl -s 'https://commons.bevry.me/api/v1/verify?input=PPL'
+curl -s 'https://commons.bevry.me/api/v1/verify?input=bevry/base'
+curl -s 'https://commons.bevry.me/api/v1/verify?input=github.com/bevry-vibes/commons-licensed'
+curl -s 'https://commons.bevry.me/api/v1/verify?input=npm:react'
+curl -s 'https://commons.bevry.me/api/v1/verify?input=pypi:django'
+curl -s 'https://commons.bevry.me/api/v1/verify?input=MITNC-1.1'
+curl -s 'https://commons.bevry.me/api/v1/verify?input=https://raw.githubusercontent.com/bevry/base/master/LICENSE.md'
+curl -s -X POST https://commons.bevry.me/api/v1/verify -H 'Content-Type: application/json' -d '{"text":"Permission is hereby granted, free of charge... The Software shall be used for Good, not Evil.","fields":"minimal"}'
+```
+
+### Static tables and text mirror
+- `https://raw.githubusercontent.com/bevry-vibes/commons-licensed/main/data/licenses.json` — full dataset JSON.
+- `https://raw.githubusercontent.com/bevry-vibes/commons-licensed/main/data/copyleft.json` — all copyleft entries.
+- `https://raw.githubusercontent.com/bevry-vibes/commons-licensed/main/data/copyfarleft.json` — all copyfarleft entries.
+- `https://commons.bevry.me/table.md` — Markdown tables (non-SPDX, copyfarleft, copyleft, all SPDX identifiers) with columns: License ID, Commons, Plebeian, Pedestrian.
+- `https://commons.bevry.me/table.csv` — CSV table.
+- `https://commons.bevry.me/texts.json` — normalized canonical licence texts used by the deterministic text matcher.
+
+### Web lookup (shareable filter URLs)
+- `https://commons.bevry.me/` — interactive search and filters.
+- Filter URLs: `https://commons.bevry.me/?commons=true&plebeian=true`, `https://commons.bevry.me/?pedestrian=true`, `https://commons.bevry.me/?q=non-commercial`.
+
+### Command-line tool
+```sh
+git clone https://github.com/bevry-vibes/commons-licensed.git
+cd commons-licensed
+node bin/commons-licensed.mjs MIT GPL-3.0-only PPL MITNC-1.1
+node bin/commons-licensed.mjs --plebeian --search non-commercial --list
+node bin/commons-licensed.mjs --copyfarleft --json
+node bin/commons-licensed.mjs verify bevry/base npm:react pypi:django PPL --fields minimal
+node bin/commons-licensed.mjs verify https://github.com/bevry/ansi
+node bin/commons-licensed.mjs verify ./LICENSE.md --json
+node bin/commons-licensed.mjs --help
+```
+
+## Record fields
+- `id`: canonical identifier (SPDX ID when SPDX-listed, otherwise custom ID).
+- `spdx_id`: SPDX ID or `null`; `spdx`: boolean.
+- `name`: licence name.
+- `commons_licensed`, `plebeian_licensed`, `pedestrian_licensed`: the three compliance booleans.
+- `commons_reason`: reason for `commons_licensed`.
+- `pedestrian_gates`: non-empty subset of `character_class`, `political_actor`, `conduct_ethical`, `political_purpose` (empty for plebeian or non-commons records).
+- `pedestrian_reason`: reason string or `null`.
+- `commercial_use`: `allowed`, `prohibited`, or `conditional`.
+- `share_alike`: `none`, `weak`, `strong`, `network`, `flow-down`, or `custom`.
+- `adaptation`: `allowed` or `disallowed`.
+- `reciprocity`: `none`, `share-alike`, `deployment`, `network`, `contribution`, `revenue`, or `mixed`.
+- `copyleft`: boolean; `copyleft_kind`: sub-type or `null`.
+- `copyfarleft`: boolean. Canonical copyfarleft entries with published texts: `PPL` (SPDX), `ACSL-1.4`, `Coopyleft-1.0`, `CLL-1.0` (non-SPDX).
+- `osi_approved`, `fsf_libre`: upstream flags (boolean or `null`).
+- `deprecated`: boolean (SPDX deprecation flag).
+- `status`: `published`, `draft`, or `proposal`. Entries with `draft` or `proposal` status are drafts or proposals, not published operative licences. Proposals without operative text carry `commons_licensed: false`.
+- `url`: reference page URL; `text_url`: canonical text or JSON text URL (or `null` for proposals).
+- `summary`: short description; `tags`: search keywords.
+
+## Method and limits
+This dataset classifies licence texts by the published rules above. It is an analytical taxonomy, not legal advice, not a standard, and not a licence. Curated records live in `data/non-spdx.mjs`, `data/overrides.mjs`, `data/pedestrian.mjs`, `data/non-commons.mjs`, and `data/share-alike.mjs`. The build enforces invariants on all records. Read the underlying licence text before making a legal decision.
+
+## License
+Repository licence: Reciprocal Public License 1.5 (RPL-1.5) — https://spdx.org/licenses/RPL-1.5.html
+SPDX data is derived from the SPDX License List. Licence texts and the SPDX list belong to their respective copyright holders.

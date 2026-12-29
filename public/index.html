@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: RPL-1.5 -->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Commons Licensed — Lookup and Deterministic Verification</title>
+	<meta name="description" content="Deterministically verify GitHub repos, licence files, SPDX IDs, and packages as commons-licensed, pedestrian-licensed, or plebeian-licensed. No AI.">
+	<link rel="stylesheet" href="/style.css">
+	<link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt">
+</head>
+<body>
+	<header class="topbar">
+		<div class="wrap topbar-inner">
+			<a class="brand" href="/">Commons Licensed</a>
+			<nav>
+				<a href="/llms.txt">llms.txt</a>
+				<a href="/api">API</a>
+				<a href="/api/v1/licenses.json">JSON</a>
+				<a href="/table.md">Table</a>
+				<a href="https://github.com/bevry-vibes/commons-licensed">GitHub</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="wrap">
+		<section class="hero">
+			<h1>Commons-licensed, pedestrian-licensed, and plebeian-licensed</h1>
+			<p class="lead">Filter licences and repositories by what they guarantee to the direct consumer, not by commercial labels alone. Verification is deterministic and uses no AI.</p>
+			<div class="cards">
+				<article class="card">
+					<h2>Commons-licensed</h2>
+					<p class="tagline">Free, irrevocable consumer reuse.</p>
+					<p>An ordinary member of the public can obtain the source and reuse it without paying the licensor, under terms that cannot be arbitrarily withdrawn or expire.</p>
+					<p class="meta">Commercial permission, share-alike, and political gating are tags. They do not disqualify.</p>
+				</article>
+				<article class="card">
+					<h2>Pedestrian-licensed</h2>
+					<p class="tagline">Qualifies the person.</p>
+					<p>A commons-licensed work whose licence contains a pedestrian clause. It gates rights on an acceptable person profile: political, class, conduct, or moral-purpose tests.</p>
+					<p class="meta">Examples: PPL, Hippocratic, JSON ("Good, not Evil"), MITNC (No Capture).</p>
+				</article>
+				<article class="card">
+					<h2>Plebeian-licensed</h2>
+					<p class="tagline">Admits any person of society.</p>
+					<p>A commons-licensed work with no pedestrian clause. Its conditions apply uniformly to any person, whether or not commercial limits or share-alike apply.</p>
+					<p class="meta">Examples: MIT, GPL, CC BY, CC BY-NC-SA, RPL-1.5.</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="controls verify-box" aria-label="Deterministic verification">
+			<h2 class="section-title">Deterministic verifier (no AI)</h2>
+			<p class="meta">Verify a GitHub repository, licence file URL, SPDX ID or expression, ecosyste.ms package, or pasted licence text.</p>
+			<form id="verify-form" class="verify-form">
+				<input id="verify-input" type="text" placeholder="bevry/base, github.com/bevry/ansi, npm:react, PPL, MIT OR JSON, raw licence URL..." aria-label="Target to verify">
+				<button type="submit" class="chip active" id="verify-submit">Verify</button>
+			</form>
+			<div class="verify-extra">
+				<button type="button" id="toggle-text" class="link-btn">Or paste licence file text</button>
+				<span class="examples">Try: <button type="button" class="example-btn" data-target="bevry/base">bevry/base</button> · <button type="button" class="example-btn" data-target="npm:react">npm:react</button> · <button type="button" class="example-btn" data-target="PPL">PPL</button> · <button type="button" class="example-btn" data-target="MIT OR JSON">MIT OR JSON</button></span>
+			</div>
+			<div id="paste-wrap" hidden>
+				<textarea id="paste-text" rows="6" placeholder="Paste a full LICENSE file here..." aria-label="Licence text"></textarea>
+				<button type="button" class="chip active" id="verify-text-btn">Verify pasted text</button>
+			</div>
+			<div id="verify-output" class="verify-output" aria-live="polite"></div>
+		</section>
+
+		<section class="controls" aria-label="Database filters">
+			<h2 class="section-title">Database lookup (SPDX + non-SPDX)</h2>
+			<div class="presets" role="group" aria-label="Preset views">
+				<button type="button" class="chip active" data-preset="all">All</button>
+				<button type="button" class="chip" data-preset="commons">Commons-licensed</button>
+				<button type="button" class="chip" data-preset="plebeian">Plebeian-licensed</button>
+				<button type="button" class="chip" data-preset="pedestrian">Pedestrian-licensed</button>
+				<button type="button" class="chip" data-preset="copyleft">Copyleft</button>
+				<button type="button" class="chip" data-preset="copyfarleft">Copyfarleft</button>
+			</div>
+
+			<div class="filter-grid">
+				<label class="search-label">
+					<span>Search by ID, name, or reason</span>
+					<input id="q" type="search" placeholder="MIT, GPL, PPL, non-commercial, Good not Evil..." autocomplete="off">
+				</label>
+				<label>
+					<span>Commons-licensed</span>
+					<select id="commons">
+						<option value="all">All</option>
+						<option value="true">Yes</option>
+						<option value="false">No</option>
+					</select>
+				</label>
+				<label>
+					<span>Plebeian-licensed</span>
+					<select id="plebeian">
+						<option value="all">All</option>
+						<option value="true">Yes</option>
+						<option value="false">No</option>
+					</select>
+				</label>
+				<label>
+					<span>Pedestrian-licensed</span>
+					<select id="pedestrian">
+						<option value="all">All</option>
+						<option value="true">Yes</option>
+						<option value="false">No</option>
+					</select>
+				</label>
+				<label>
+					<span>Registry</span>
+					<select id="spdx">
+						<option value="all">All</option>
+						<option value="true">SPDX only</option>
+						<option value="false">Non-SPDX only</option>
+					</select>
+				</label>
+				<label class="check-label">
+					<input id="copyleft" type="checkbox">
+					<span>Copyleft only</span>
+				</label>
+				<label class="check-label">
+					<input id="copyfarleft" type="checkbox">
+					<span>Copyfarleft only</span>
+				</label>
+			</div>
+
+			<div class="action-row">
+				<p id="count" class="count" aria-live="polite">Loading...</p>
+				<div class="actions">
+					<a id="api-link" href="/api/v1/licenses.json" target="_blank" rel="noopener">Open current filter as JSON</a>
+					<button type="button" id="copy-api">Copy API URL</button>
+					<button type="button" id="reset">Reset filters</button>
+				</div>
+			</div>
+		</section>
+
+		<section class="table-wrap" aria-label="Licence results">
+			<table id="results">
+				<thead>
+					<tr>
+						<th>License ID</th>
+						<th>Commons</th>
+						<th>Plebeian</th>
+						<th>Pedestrian</th>
+						<th class="hide-small">Name</th>
+					</tr>
+				</thead>
+				<tbody id="rows">
+					<tr><td colspan="5">Loading data...</td></tr>
+				</tbody>
+			</table>
+			<div id="empty" class="empty" hidden>No licences match the current filters.</div>
+		</section>
+	</main>
+
+	<footer class="footer wrap">
+		<p>Data: SPDX licence list plus curated non-SPDX entries. Classifications follow the definitions in <a href="/llms.txt">llms.txt</a>.</p>
+		<p>Unless stated otherwise, all works are Copyright &copy; <a href="https://balupton.com">Benjamin Lupton</a> and licensed under the <a href="http://spdx.org/licenses/RPL-1.5.html">Reciprocal Public License 1.5</a>.</p>
+	</footer>
+
+	<script type="module" src="/app.js"></script>
+</body>
+</html>
