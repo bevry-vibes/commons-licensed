@@ -26,6 +26,8 @@ Every record in `data/licenses.json` and `/api/v1/licenses.json` follows one sch
 | `deprecated` | boolean | True when the SPDX identifier is deprecated. |
 | `status` | string | `published`, `draft`, or `proposal`. |
 | `url` | string | Reference URL for the licence text or definition. |
+| `text_url` | string or null | Canonical licence text URL, SPDX text/JSON URL, or null for proposals without a text. |
+| `summary` | string | Short description of the licence terms and shape. |
 | `tags` | array of strings | Search keywords for families and gates. |
 
 ## Invariants
