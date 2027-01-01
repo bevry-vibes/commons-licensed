@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: RPL-1.5 -->
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+	<ShortName>Commons Licensed</ShortName>
+	<Description>Search licences classified as commons-licensed, pedestrian-licensed, or plebeian-licensed by ID, name, or reason.</Description>
+	<InputEncoding>UTF-8</InputEncoding>
+	<Image width="64" height="64" type="image/png">https://commons.bevry.me/favicon-64.png</Image>
+	<Url type="text/html" method="get" template="https://commons.bevry.me/?q={searchTerms}"/>
+	<Url type="text/html" method="get" template="https://commons.bevry.me/search?q={searchTerms}" rel="self"/>
+	<moz:SearchForm>https://commons.bevry.me/</moz:SearchForm>
+	<Query role="example" searchTerms="GPL"/>
+	<Query role="example" searchTerms="non-commercial"/>
+	<Developer>Benjamin Lupton</Developer>
+	<Website>https://commons.bevry.me/</Website>
+	<Tags>licences commons pedestrian plebeian spdx copyleft</Tags>
+	<SyndicationRight>open</SyndicationRight>
+	<AdultContent>false</AdultContent>
+	<Language>en</Language>
+</OpenSearchDescription>

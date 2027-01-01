@@ -27,4 +27,4 @@ this process is documented in the upstream repo's [local tweaks pattern](https:/
 - Put curated licence overrides and non-SPDX records in `data/overrides.mjs`. Never edit generated JSON files in `public/api/` or `data/licenses.json` by hand.
 - Run `npm run sync` only when refreshing the upstream SPDX snapshot in `data/spdx-source.json`. Commit the refreshed snapshot and the regenerated outputs in the same commit.
 - Keep prose in ASD-STE100 style: International English, short active sentences, no contractions, no hard wrapping.
-- Verify the deployment at https://commons.bevry.me after every deploy. Check `/llms.txt`, `/`, `/api/v1/license/MIT`, and `/api/v1/copyfarleft.json`.
+- Verify the deployment at https://commons.bevry.me after every deploy. Check `/llms.txt`, `/`, `/opensearch.xml`, `/search?q=GPL`, `/api/v1/license/MIT`, and `/api/v1/copyfarleft.json`.

@@ -59,6 +59,17 @@ Evidence priority for repositories:
 2. GitHub Licence Detector / ecosyste.ms metadata and `package.json` are recorded as signals only.
 3. Disagreements are reported in `conflicts`. GitHub's 'Other' (`NOASSERTION`) on RPL-1.5 is expected because Licensee lacks an RPL-1.5 template; our text matcher resolves RPL-1.5 directly, including `<pre>`-wrapped files.
 
+## Browser search engine
+
+Commons Licensed publishes an OpenSearch description at https://commons.bevry.me/opensearch.xml and links it from the home page with `<link rel="search" type="application/opensearchdescription+xml" title="Commons Licensed" href="/opensearch.xml">`. Chrome, Edge, and Firefox can discover it when the site is visited. The home page also includes schema.org `WebSite` and `SearchAction` JSON-LD.
+
+Manual setup (Chrome or Edge Site Search, Kagi-style):
+- Name: `Commons Licensed`
+- Shortcut: `cl`
+- URL with %s in place of query: `https://commons.bevry.me/?q=%s`
+
+The alias `https://commons.bevry.me/search?q=...` redirects to `/?q=...`, which opens the lookup with the search box filled.
+
 ## Lookup and verification tools
 
 ### HTTP JSON API (CORS enabled)

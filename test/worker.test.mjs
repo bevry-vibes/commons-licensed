@@ -72,6 +72,16 @@ test("worker lookup handles found, minimal, missing, and CORS on static", async 
 	assert.equal(asset.headers.get("Access-Control-Allow-Origin"), "*");
 });
 
+test("worker redirects search and serves OpenSearch", async () => {
+	const search = await worker.fetch(new Request("https://commons.bevry.me/search?q=GPL"), env());
+	assert.equal(search.status, 302);
+	assert.equal(search.headers.get("Location"), "https://commons.bevry.me/?q=GPL");
+
+	const os = await worker.fetch(new Request("https://commons.bevry.me/opensearch.xml"), env());
+	assert.equal(os.status, 200);
+	assert.match(os.headers.get("Content-Type"), /application\/opensearchdescription\+xml/);
+});
+
 test("worker answers CORS preflight on API", async () => {
 	const res = await worker.fetch(new Request("https://commons.bevry.me/api/v1/licenses.json", { method: "OPTIONS" }), env());
 	assert.equal(res.status, 204);

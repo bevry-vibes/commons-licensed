@@ -24,6 +24,16 @@ Invariants on every record:
 1. `commons_licensed === (plebeian_licensed || pedestrian_licensed)`
 2. `!(plebeian_licensed && pedestrian_licensed)`
 
+## Browser search engine
+
+The site publishes an [OpenSearch description](https://commons.bevry.me/opensearch.xml) and links it from the home page with `<link rel="search" type="application/opensearchdescription+xml" title="Commons Licensed" href="/opensearch.xml">`, so Chrome, Edge, and Firefox can discover it when the site is visited. The home page also includes schema.org `WebSite` and `SearchAction` JSON-LD, and `/search?q=...` redirects to `/?q=...`.
+
+Manual setup for browser site-search settings:
+
+- Name: `Commons Licensed`
+- Shortcut: `cl`
+- URL with `%s` in place of query: `https://commons.bevry.me/?q=%s`
+
 ## Lookup tools
 
 ### Web lookup

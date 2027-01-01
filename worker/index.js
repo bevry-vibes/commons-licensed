@@ -130,6 +130,23 @@ export default {
 			});
 		}
 
+		// Browser search engine support: /search?q=... redirects to the filtered lookup page.
+		if (pathname === "/search" || pathname === "/search/") {
+			const target = new URL("/", "https://commons.bevry.me");
+			const q = searchParams.get("q");
+			if (q !== null) target.searchParams.set("q", q);
+			return Response.redirect(target.toString(), 302);
+		}
+
+		if (pathname === "/opensearch.xml") {
+			const asset = await env.ASSETS.fetch(new Request(`${url.origin}/opensearch.xml`, { headers: { Accept: "application/xml" } }));
+			const headers = new Headers(asset.headers);
+			headers.set("Content-Type", "application/opensearchdescription+xml; charset=utf-8");
+			headers.set("Access-Control-Allow-Origin", "*");
+			headers.set("X-Content-Type-Options", "nosniff");
+			return new Response(asset.body, { status: asset.status, headers });
+		}
+
 		if (pathname === "/api" || pathname === "/api/v1" || pathname === "/api/v1/") {
 			return json({
 				name: "commons-licensed",
